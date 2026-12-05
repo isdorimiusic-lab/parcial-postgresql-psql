@@ -2,12 +2,15 @@
 
 Guía de consulta con las **10 preguntas, el código de cada solución y una nota de por qué se utiliza**. Los códigos de las soluciones están en **una sola línea**, listos para copiar en **PSQL Tool de pgAdmin 4**, donde aparece `parcial_universidad=#`.
 
+**[Consultar la teoría básica de SQL con ejemplos](TEORIA_SQL.md):** para qué sirven JOIN, SELECT, INSERT, UPDATE, las funciones de cálculo, las claves, los disparadores y las transacciones.
+
 Puedes leer esta guía desde cualquier PC con el enlace del repositorio. Para ejecutar los códigos necesitas un servidor PostgreSQL y la base de práctica; GitHub guarda la guía y los scripts, no una base de datos en funcionamiento.
 
 > La estructura de la base original del docente no estaba disponible. Estas soluciones usan el modelo de práctica incluido aquí, con datos ficticios. Las preguntas se transcribieron de la imagen suministrada y se normalizaron su ortografía y puntuación.
 
 ## Índice
 
+- [Teoría básica de SQL con ejemplos](TEORIA_SQL.md)
 - [Preparar la base desde psql](#preparacion)
 - [Comprobar los datos](#comprobacion)
 - [Punto 1: Facultades y carreras](#punto-1)

@@ -1,8 +1,8 @@
 # Teoría básica de SQL con ejemplos
 
-[← Volver a las preguntas y soluciones del parcial](README.md)
+[← Volver al índice de los dos talleres](README.md)
 
-**SQL es el lenguaje que se utiliza para crear, consultar y modificar una base de datos.** Esta guía explica las instrucciones empleadas en el parcial con ejemplos de la base `parcial_universidad`.
+**SQL es el lenguaje que se utiliza para crear, consultar y modificar una base de datos.** Esta guía explica las instrucciones empleadas en los dos trabajos, con ejemplos de `parcial_universidad` y una sección de roles y permisos para el [Taller 3 de calzado](TALLER_3_CALZADO.md).
 
 Los bloques SQL están escritos en **una sola línea** para copiarlos en **PSQL Tool de pgAdmin 4**. Pega el código donde aparece `parcial_universidad=#` y presiona Enter; el indicador de la consola no forma parte del código.
 
@@ -18,6 +18,7 @@ Los bloques SQL están escritos en **una sola línea** para copiarlos en **PSQL 
 - [Claves y reglas de las tablas](#restricciones)
 - [Funciones y disparadores](#triggers)
 - [Transacciones](#transacciones)
+- [Roles, usuarios y permisos](#roles)
 - [Comandos de psql](#psql)
 
 <a id="conceptos"></a>
@@ -219,6 +220,49 @@ Por eso la prueba del punto 10 muestra el evento de Laura Prueba y luego lo revi
 
 Dentro de una función PL/pgSQL, el bloque `BEGIN ... END` agrupa instrucciones del cuerpo de la función; ese BEGIN no inicia una transacción independiente.
 
+<a id="roles"></a>
+## Roles, usuarios y permisos
+
+Un **rol** reúne privilegios. Un **usuario** es un rol que tiene habilitado `LOGIN`. Los roles existen en todo el servidor; los privilegios sobre tablas se conceden sobre objetos de la base correspondiente.
+
+| Instrucción | Para qué sirve |
+|---|---|
+| `CREATE ROLE ... NOLOGIN` | Crea un grupo de permisos que no inicia sesión directamente. |
+| `CREATE USER ... INHERIT` | Crea un usuario; las pertenencias con herencia habilitada permiten usar permisos de sus roles. |
+| `GRANT SELECT ON ... TO ...` | Concede lectura sobre tablas. |
+| `GRANT INSERT, UPDATE ON ... TO ...` | Permite agregar y modificar filas. |
+| `GRANT USAGE ON SCHEMA ...` | Permite acceder a los objetos del esquema, según sus propios permisos. |
+| `GRANT USAGE ON SEQUENCE ...` | Permite usar una secuencia, por ejemplo para obtener un identificador autoincremental. |
+| `GRANT rol_padre TO usuario` | Asigna pertenencia a un rol. |
+| `REVOKE SELECT ON ... FROM ...` | Retira una concesión de lectura. |
+| `SET ROLE usuario` | Cambia el rol activo para comprobar sus permisos. |
+| `RESET ROLE` | Recupera el rol original de la sesión en estas pruebas. |
+| `SET LOCAL ROLE usuario` | Cambia el rol solamente durante la transacción actual. |
+| `CURRENT_USER` | Muestra el rol con el que se evalúan los permisos. |
+| `has_table_privilege(...)` | Comprueba si un rol tiene un privilegio sobre una tabla. |
+
+Ejemplo del Taller 3, ejecutado una sola vez por el administrador sobre la base de calzado:
+
+```sql
+CREATE ROLE query_rol WITH NOLOGIN; GRANT USAGE ON SCHEMA public TO query_rol; GRANT SELECT ON ALL TABLES IN SCHEMA public TO query_rol; CREATE USER usuario_query WITH INHERIT; GRANT query_rol TO usuario_query;
+```
+
+Para probar la lectura desde una sesión administrativa:
+
+```sql
+SET ROLE usuario_query; SELECT CURRENT_USER; SELECT * FROM public.ciudad; RESET ROLE;
+```
+
+Para retirar el permiso sin borrar ni recrear al usuario:
+
+```sql
+REVOKE SELECT ON ALL TABLES IN SCHEMA public FROM query_rol;
+```
+
+Después se repite la prueba, no la creación. Si el usuario recibe `SELECT` por otro rol o una concesión directa, esa otra vía puede seguir permitiendo la lectura. [Documentación: GRANT](https://www.postgresql.org/docs/18/sql-grant.html) y [SET ROLE](https://www.postgresql.org/docs/18/sql-set-role.html).
+
+`UPDATE` necesita además permiso `SELECT` sobre las columnas cuyos valores lee en una expresión o condición. Por ejemplo, filtrar por `ciudad_id` requiere lectura de esa columna. El [Taller 3](TALLER_3_CALZADO.md#punto-3) explica una prueba con valor constante dentro de una transacción que se revierte. [Documentación: UPDATE](https://www.postgresql.org/docs/18/sql-update.html).
+
 <a id="psql"></a>
 ## Comandos de psql
 
@@ -235,4 +279,4 @@ Estos comandos pertenecen a la consola psql y se ejecutan sin punto y coma:
 
 El indicador `parcial_universidad=#` muestra que estás en esa consola; no se copia junto con los códigos. Para ejecutar SQL, pega el bloque completo y finalízalo con `;`.
 
-[← Volver a las preguntas y soluciones del parcial](README.md)
+[← Volver al índice de los dos talleres](README.md)

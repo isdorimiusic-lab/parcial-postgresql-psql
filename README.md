@@ -1,4 +1,19 @@
-# Parcial de bases de datos · PostgreSQL y psql
+# Talleres de bases de datos · PostgreSQL y psql
+
+Consulta aquí los **dos trabajos con sus preguntas, soluciones en código y notas**, junto con la teoría para entenderlos.
+
+| Material | Contenido | Abrir |
+|---|---|---|
+| Parcial / taller de universidad | 10 preguntas, base de práctica, consultas y disparador de auditoría | [Preguntas y soluciones](#parcial-universidad) |
+| Taller 3: calzado | 6 preguntas, roles, permisos, consultas y corrección del punto 4 | [Preguntas y soluciones](TALLER_3_CALZADO.md) |
+| Teoría de SQL | Instrucciones, ejemplos, roles, permisos y comandos de psql | [Teoría con ejemplos](TEORIA_SQL.md) |
+
+**Corrección del Taller 3:** en el punto 4 se revoca `SELECT` y se repiten las pruebas con los usuarios existentes; no se vuelven a crear.
+
+Los códigos están en una sola línea para facilitar su uso en PSQL Tool de pgAdmin 4. El enlace público permite leer todo desde cualquier PC. Para ejecutar los ejercicios también necesitas PostgreSQL y la base correspondiente.
+
+<a id="parcial-universidad"></a>
+## Parcial de universidad: preguntas y soluciones
 
 Guía de consulta con las **10 preguntas, el código de cada solución y una nota de por qué se utiliza**. Los códigos de las soluciones están en **una sola línea**, listos para copiar en **PSQL Tool de pgAdmin 4**, donde aparece `parcial_universidad=#`.
 
@@ -8,8 +23,9 @@ Puedes leer esta guía desde cualquier PC con el enlace del repositorio. Para ej
 
 > La estructura de la base original del docente no estaba disponible. Estas soluciones usan el modelo de práctica incluido aquí, con datos ficticios. Las preguntas se transcribieron de la imagen suministrada y se normalizaron su ortografía y puntuación.
 
-## Índice
+## Índice del parcial de universidad
 
+- [Taller 3: calzado, roles y permisos](TALLER_3_CALZADO.md)
 - [Teoría básica de SQL con ejemplos](TEORIA_SQL.md)
 - [Preparar la base desde psql](#preparacion)
 - [Comprobar los datos](#comprobacion)
